@@ -271,7 +271,7 @@
   @keyframes s{to{transform:rotate(360deg)}}
 </style>
 <link rel="stylesheet" href="/assethome/qlts.css">
-</head>
+<script src="/assethome/gate.js"></script></head>
 <body>
 <header>
   <div class="hbar">
@@ -690,9 +690,9 @@ const trCache = {};
 function run(fn, ...args){
   if(window.google && google.script && google.script.run)
     return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(e))[fn](...args));
-  return fetch(API_URL, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args}) })
+  return fetch(API_URL, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args, tk: window.QLTS ? QLTS.token() : '', pw: typeof ADMIN === 'string' ? ADMIN : ''}) })
     .then(r => { if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .then(j => { if(!j.ok) throw new Error(j.error||'Error'); return j.data; });
+    .then(j => { if(!j.ok){ if(j.error==='LOGIN'){ if(window.QLTS) QLTS.need({}); throw new Error('AssetHome login'); } throw new Error(j.error||'Error'); } return j.data; });
 }
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
