@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi" data-q="anh">
+<html lang="en" data-q="anh">
 <head>
 <base target="_top">
 <meta charset="utf-8">
+<script src="/assethome/xlsx-en.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#CF4709">
 <link rel="manifest" href="manifest.webmanifest">
@@ -280,7 +281,7 @@
     <button class="hbtn" id="admBtn" onclick="adminToggle()"></button>
     <button class="hbtn" onclick="reloadItems(true)" data-i18n-title="refresh"><span data-ic="refresh"></span></button>
     <div class="lang">
-      <button class="hbtn" id="langBtn" onclick="event.stopPropagation();$('langMenu').classList.toggle('on')"><span data-ic="globe"></span><span id="langCur">VI</span></button>
+      <button class="hbtn" id="langBtn" onclick="event.stopPropagation();$('langMenu').classList.toggle('on')"><span data-ic="globe"></span><span id="langCur">EN</span></button>
       <div class="lang-menu" id="langMenu">
         <button data-l="vi" onclick="setLang('vi')"><b>VI</b>Tiếng Việt</button>
         <button data-l="en" onclick="setLang('en')"><b>EN</b>English</button>
@@ -635,7 +636,7 @@ ht:{
   adm_title:'Koneksyon Admin', adm_hint:'Admin ka: enpòte rezime antre stòk, modifye atik ki deja la, efase foto.', adm_pass:'Modpas', adm_login:'Konekte',
   adm_checking:'Ap verifye…', adm_wrong:'Move modpas', adm_ok:'Konekte kòm Admin', adm_out:'Dekonekte Admin', adm_exit:'Soti Admin'
 }};
-let LANG = 'vi';
+let LANG = 'en';
 function t(k, v){ let s = (I18N[LANG] && I18N[LANG][k]) || I18N.vi[k] || k; if(v) for(const x in v) s = s.split('{'+x+'}').join(v[x]); return s; }
 function TL(type){ return t('t_'+type); }
 function applyI18n(){
@@ -1357,8 +1358,7 @@ async function save(){
 /* =================== KHỞI ĐỘNG =================== */
 (async function init(){
   const saved = store('lang');
-  const nl = (navigator.language||'').toLowerCase();
-  LANG = I18N[saved] ? saved : nl.startsWith('vi') ? 'vi' : (nl.startsWith('ht') || nl.startsWith('fr')) ? 'ht' : nl.startsWith('en') ? 'en' : 'vi';
+  LANG = I18N[saved] ? saved : 'en';
   ADMIN = sess('adm');
   attachSuggest($('f_code')); attachSuggest($('f_name'));
   applyI18n(); applyRole();
@@ -1375,6 +1375,7 @@ async function save(){
   await reloadItems();
 })();
 </script>
+<script>if(window.XLEN){XLEN.dict(I18N.vi,I18N.en)}</script>
 <script src="/assethome/sso.js" data-app="anh"></script>
 </body>
 </html>
